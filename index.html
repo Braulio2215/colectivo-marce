@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colectivo Marce</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+<header>
+    <div class="barra-superior">
+        <div class="marca">
+            <h1>Colectivo Marce</h1>
+            <p class="subtitulo">Gran variedad de productos como ropa, calzado y más</p>
+        </div>
+        
+        <input type="text" id="buscador" placeholder="Buscar productos (ej. mochila, pines)...">
+    </div>
+
+    <nav class="menu-categorias">
+        <button class="btn-cat activo" data-categoria="Todo">Todo</button>
+        <button class="btn-cat" data-categoria="Ropa y Calzado">Ropa y Calzado</button>
+        <button class="btn-cat" data-categoria="Dulces Americanos">Dulces Americanos</button>
+        <button class="btn-cat" data-categoria="Accesorios">Accesorios</button>
+        <a href="#contacto" class="btn-cat">Contacto</a>
+    </nav>
+</header>
+    </header>
+    <main>
+    <section id="catalogo">
+        <h2>Nuestro Catálogo</h2>
+        <div class="contenedor-productos" id="lista-productos"></div>
+    </section>
+</main>
+    <footer id="contacto">
+        <h2>Contáctame al 687-147-9885</h2>
+        
+    </footer>
+<script src="https://unpkg.com@supabase/supabase-js@2"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Colectivo Marce</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div id="pantalla-login" class="caja-login">
+        <h2>Acceso Restringido</h2>
+        <p class="subtitulo">Área exclusiva para administración de Colectivo Marce</p>
+        <input type="password" id="input-pass" placeholder="Ingresa la contraseña">
+        <button id="btn-entrar" class="btn-whatsapp">Entrar al Panel</button>
+        <a href="index.html" class="btn-cat" style="margin-top: 10px;">← Volver a la página principal</a>
+    </div>
+
+    <div id="panel-completo" style="display: none; width: 100%; max-width: 900px;">
+        <header>
+            <div class="barra-superior">
+                <div class="marca">
+                    <h1>Panel de Administración</h1>
+                    <p class="subtitulo">Agrega, edita o elimina productos de Colectivo Marce</p>
+                </div>
+                <nav class="menu-categorias">
+                    <a href="index.html" class="btn-cat">← Ver página principal</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <h2>Agregar / Editar Producto</h2>
+            <form id="form-producto">
+                <input type="text" id="nombre" placeholder="Nombre del producto (ej. Chanclas)" required>
+                <input type="text" id="precio" placeholder="Precio (ej. $150 MXN)" required>
+                
+                <select id="categoria" required>
+                    <option value="">Selecciona una categoría...</option>
+                    <option value="Ropa y Calzado">Ropa y Calzado</option>
+                    <option value="Dulces Americanos">Dulces Americanos</option>
+                    <option value="Accesorios">Accesorios</option>
+                    <option value="Joyería">Joyería</option>
+                </select>
+
+               <label style="text-align: left; font-size: 14px; color: #555;">Foto del producto:</label>
+<input type="file" id="imagen-archivo" accept="image/*">
+                <textarea id="descripcion" placeholder="Descripción corta del producto" required></textarea>
+                
+                <button type="submit" class="btn-whatsapp">Guardar Producto</button>
+            </form>
+
+            <h2 style="margin-top: 40px;">Inventario Actual</h2>
+            <div class="contenedor-productos" id="lista-admin"></div>
+        </main>
+    </div>
+<script src="https://unpkg.com@supabase/supabase-js@2"></script>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

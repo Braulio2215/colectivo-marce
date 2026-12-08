@@ -1,0 +1,143 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    background-color: lightpink;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 20px;
+}
+
+.contenedor-productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 900px;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.tarjeta {
+    background-color: white;
+    border-radius: 10px;
+    padding: 15px;
+    width: 250px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+}
+.btn-whatsapp {
+    background-color: #25D366;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    margin-top: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-whatsapp:hover {
+    background-color: #1ebe5d;
+}
+
+
+form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 400px;
+    gap: 12px;
+}
+
+input, select, textarea, button {
+    padding: 10px;
+    font-size: 16px;
+}
+
+header {
+    width: 100%;
+    max-width: 900px;
+    background-color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.barra-superior {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.marca h1 {
+    margin: 0;
+}
+
+.subtitulo {
+    font-size: 14px; 
+    color: #666;
+    margin: 4px 0 0 0;
+}
+
+#buscador {
+    flex-grow: 1; 
+    max-width: 400px;
+    border: 2px solid lightpink;
+    border-radius: 8px;
+}
+
+.menu-categorias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-start;
+}
+
+.btn-cat {
+    background-color: #f0f0f0;
+    color: #333;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-cat:hover, .btn-cat.activo {
+    background-color: #ff69b4; 
+    color: white;
+}
+.caja-login {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+    margin-top: 80px;
+}
