@@ -4,18 +4,12 @@ const SUPABASE_URL = "https://qouyjwgctcyvpakyfgnf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_FNrcFzIK4sqLBZlfuuEemw_nLt8-X8V";
 const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const PASSWORD_ADMIN = "marce123";
 const pantallaLogin = document.getElementById("pantalla-login");
 const panelCompleto = document.getElementById("panel-completo");
+const inputEmail = document.getElementById("input-email");
 const inputPass = document.getElementById("input-pass");
 const btnEntrar = document.getElementById("btn-entrar");
-
-const formulario = document.getElementById("form-producto");
-const listaAdmin = document.getElementById("lista-admin");
-const botonGuardar = formulario.querySelector("button[type='submit']");
-
-let idEditando = null;
-let imagenActualEditando = "";
+const btnSalir = document.getElementById("btn-salir");
 
 function abrirPanel() {
     pantallaLogin.style.display = "none";
@@ -23,14 +17,27 @@ function abrirPanel() {
     cargarInventario();
 }
 
-function verificarAcceso() {
-    if (inputPass.value === PASSWORD_ADMIN) {
-        sessionStorage.setItem("admin_logueado", "si");
-        abrirPanel();
+async function verificarAcceso() {
+    btnEntrar.textContent = "Verificando...";
+    const { data, error } = await db.auth.signInWithPassword({
+        email: inputEmail.value,
+        password: inputPass.value
+    });
+
+    btnEntrar.textContent = "Entrar al Panel";
+
+    if (error) {
+        alert("Correo o contraseña incorrectos");
     } else {
-        alert("Contraseña incorrecta");
-        inputPass.value = "";
+        abrirPanel();
     }
+}
+
+if (btnSalir) {
+    btnSalir.addEventListener("click", async () => {
+        await db.auth.signOut();
+        location.reload();
+    });
 }
 
 async function cargarInventario() {
@@ -144,6 +151,7 @@ formulario.addEventListener("submit", async (e) => {
     cargarInventario();
 });
 
-if (sessionStorage.getItem("admin_logueado") === "si") {
+const { data: { session } } = await db.auth.getSession();
+if (session) {
     abrirPanel();
 }
