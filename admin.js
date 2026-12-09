@@ -11,6 +11,13 @@ const inputPass = document.getElementById("input-pass");
 const btnEntrar = document.getElementById("btn-entrar");
 const btnSalir = document.getElementById("btn-salir");
 
+const formulario = document.getElementById("form-producto");
+const listaAdmin = document.getElementById("lista-admin");
+const botonGuardar = formulario.querySelector("button[type='submit']");
+
+let idEditando = null;
+let imagenActualEditando = "";
+
 function abrirPanel() {
     pantallaLogin.style.display = "none";
     panelCompleto.style.display = "block";
